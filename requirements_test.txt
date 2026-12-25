@@ -1,3 +1,4 @@
 pytest-homeassistant-custom-component
 aiomarstek==0.1.7
 ruff
+habluetooth==7.1.2

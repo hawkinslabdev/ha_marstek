@@ -89,6 +89,26 @@ async def test_unreachable_repair(
     assert issue_registry.async_get_issue(DOMAIN, issue_id) is None
 
 
+async def test_unreachable_repair_clears_after_reload(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    udp_client: MagicMock,
+    freezer: FrozenDateTimeFactory,
+    issue_registry: ir.IssueRegistry,
+) -> None:
+    """The repair issue clears when a reload, such as a reconfigure, restores contact."""
+    issue_id = f"open_api_unreachable_{init_integration.entry_id}"
+    udp_client.get_device_status.side_effect = TimeoutError
+    for _ in range(UNREACHABLE_POLLS):
+        await _poll(hass, freezer)
+    assert issue_registry.async_get_issue(DOMAIN, issue_id) is not None
+
+    udp_client.get_device_status.side_effect = None
+    await hass.config_entries.async_reload(init_integration.entry_id)
+    await hass.async_block_till_done()
+    assert issue_registry.async_get_issue(DOMAIN, issue_id) is None
+
+
 async def test_error_state_and_logging(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,

@@ -3,6 +3,8 @@
         "abort": {
             "already_configured": "Apparaat is al geconfigureerd",
             "missing_unique_id": "Het apparaat gaf geen vaste unieke ID",
+            "reconfigure_successful": "Herconfiguratie is gelukt",
+            "unique_id_mismatch": "Dit adres hoort bij een ander Marstek-apparaat",
             "unsupported_device": "Dit type Marstek-apparaat wordt nog niet ondersteund"
         },
         "error": {
@@ -33,6 +35,18 @@
                 },
                 "description": "Vul het IP-adres van je Marstek-apparaat in. Het apparaat moet op hetzelfde lokale netwerk zitten en Open API moet aan staan.",
                 "title": "Marstek-apparaat toevoegen"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Poort"
+                },
+                "data_description": {
+                    "host": "Het IP-adres van je Marstek-apparaat op je lokale netwerk.",
+                    "port": "UDP-poort van de Open API, ingesteld in de Marstek-app. Laat leeg om eerst 30000 te proberen en daarna 49152–65535 te scannen."
+                },
+                "description": "Vul het huidige IP-adres en de Open API-poort van dit Marstek-apparaat in.",
+                "title": "Marstek-apparaat herconfigureren"
             },
             "user": {
                 "menu_options": {

@@ -178,8 +178,7 @@ class MarstekDataUpdateCoordinator(DataUpdateCoordinator[MarstekData]):
                 },
             ) from err
 
-        if self.failed_polls >= UNREACHABLE_POLLS:
-            ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
+        ir.async_delete_issue(self.hass, DOMAIN, self.issue_id)
         if self.failed_polls:
             await self._async_refresh_firmware()
         self.failed_polls = 0

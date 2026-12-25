@@ -27,6 +27,8 @@ Installation runs through [HACS](https://hacs.xyz) as a custom repository. The b
 
 Setup requires the device to be powered on, reachable from Home Assistant, and running with Open API enabled (on any port).
 
+**⋮** > **Reconfigure** on the integration entry changes the IP address and Open API port. Entities and history are kept. An address that belongs to a different device is rejected.
+
 ## Requirements
 
 - Home Assistant Core 2026+

@@ -3,6 +3,8 @@
         "abort": {
             "already_configured": "Gerät ist bereits konfiguriert",
             "missing_unique_id": "Das Gerät hat keine feste eindeutige ID geliefert",
+            "reconfigure_successful": "Die Neukonfiguration war erfolgreich",
+            "unique_id_mismatch": "Diese Adresse gehört zu einem anderen Marstek-Gerät",
             "unsupported_device": "Dieser Marstek-Gerätetyp wird noch nicht unterstützt"
         },
         "error": {
@@ -33,6 +35,18 @@
                 },
                 "description": "Gib die IP-Adresse deines Marstek-Geräts ein. Das Gerät muss im selben lokalen Netzwerk sein und Open API muss eingeschaltet sein.",
                 "title": "Marstek-Gerät hinzufügen"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "Die IP-Adresse deines Marstek-Geräts in deinem lokalen Netzwerk.",
+                    "port": "UDP-Port der Open API, eingestellt in der Marstek-App. Leer lassen, um zuerst 30000 zu testen und danach 49152–65535 zu durchsuchen."
+                },
+                "description": "Gib die aktuelle IP-Adresse und den Open-API-Port dieses Marstek-Geräts ein.",
+                "title": "Marstek-Gerät neu konfigurieren"
             },
             "user": {
                 "menu_options": {

@@ -3,6 +3,8 @@
         "abort": {
             "already_configured": "Device is already configured",
             "missing_unique_id": "Device did not provide a stable unique identifier",
+            "reconfigure_successful": "Reconfiguration was successful",
+            "unique_id_mismatch": "The address belongs to a different Marstek device",
             "unsupported_device": "This Marstek device type is not currently supported"
         },
         "error": {
@@ -33,6 +35,18 @@
                 },
                 "description": "Enter the IP address of your Marstek device. The device must be on the same local network and have Open API enabled.",
                 "title": "Add Marstek device"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "The IP address of your Marstek device on your local network.",
+                    "port": "Open API UDP port set in the Marstek app. Leave empty to try 30000, then scan 49152–65535."
+                },
+                "description": "Enter the current IP address and Open API port of this Marstek device.",
+                "title": "Reconfigure Marstek device"
             },
             "user": {
                 "menu_options": {

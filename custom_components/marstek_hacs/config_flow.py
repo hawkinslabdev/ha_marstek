@@ -179,28 +179,62 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            host = str(user_input[CONF_HOST])
-            self._async_abort_entries_match({CONF_HOST: host})
-
-            try:
-                device, port = await self._async_get_device_on_any_port(
-                    host, user_input.get(CONF_PORT)
-                )
-            except TimeoutError, OSError:
-                errors["base"] = "cannot_connect"
-            except TypeError:
-                errors["base"] = "device_not_found"
-            else:
-                if device.device_type not in SUPPORTED_DEVICE_TYPES:
-                    errors["base"] = "unsupported_device"
-                else:
-                    return await self._async_create_entry_from_device(device, port)
+            self._async_abort_entries_match({CONF_HOST: str(user_input[CONF_HOST])})
+            if found := await self._async_get_device_from_input(user_input, errors):
+                return await self._async_create_entry_from_device(*found)
 
         return self.async_show_form(
             step_id="manual",
             data_schema=STEP_MANUAL_DATA_SCHEMA,
             errors=errors,
         )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, object] | None = None
+    ) -> ConfigFlowResult:
+        """Handle a changed device address or Open API port."""
+        errors: dict[str, str] = {}
+        entry = self._get_reconfigure_entry()
+
+        if user_input is not None and (
+            found := await self._async_get_device_from_input(user_input, errors)
+        ):
+            device, port = found
+            await self.async_set_unique_id(device.stable_id)
+            self._abort_if_unique_id_mismatch()
+            return self.async_update_reload_and_abort(
+                entry,
+                title=entry.title.replace(
+                    f"({entry.data[CONF_HOST]})", f"({device.ip})"
+                ),
+                data_updates={CONF_HOST: device.ip, CONF_PORT: port},
+            )
+
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=self.add_suggested_values_to_schema(
+                STEP_MANUAL_DATA_SCHEMA, user_input or entry.data
+            ),
+            errors=errors,
+        )
+
+    async def _async_get_device_from_input(
+        self, user_input: dict[str, object], errors: dict[str, str]
+    ) -> tuple[MarstekDeviceInfo, int] | None:
+        """Return the supported device at an entered address or record an error."""
+        try:
+            device, port = await self._async_get_device_on_any_port(
+                str(user_input[CONF_HOST]), user_input.get(CONF_PORT)
+            )
+        except TimeoutError, OSError:
+            errors["base"] = "cannot_connect"
+        except TypeError:
+            errors["base"] = "device_not_found"
+        else:
+            if device.device_type in SUPPORTED_DEVICE_TYPES:
+                return device, port
+            errors["base"] = "unsupported_device"
+        return None
 
     async def _async_get_device_on_any_port(
         self, host: str, port: object

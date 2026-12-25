@@ -3,6 +3,8 @@
         "abort": {
             "already_configured": "L'appareil est déjà configuré",
             "missing_unique_id": "L'appareil n'a pas fourni d'identifiant unique fixe",
+            "reconfigure_successful": "La reconfiguration a réussi",
+            "unique_id_mismatch": "Cette adresse correspond à un autre appareil Marstek",
             "unsupported_device": "Ce type d'appareil Marstek n'est pas encore pris en charge"
         },
         "error": {
@@ -33,6 +35,18 @@
                 },
                 "description": "Saisissez l'adresse IP de votre appareil Marstek. L'appareil doit être sur le même réseau local et Open API doit être activé.",
                 "title": "Ajouter un appareil Marstek"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Hôte",
+                    "port": "Port"
+                },
+                "data_description": {
+                    "host": "L'adresse IP de votre appareil Marstek sur votre réseau local.",
+                    "port": "Port UDP de l'Open API, réglé dans l'application Marstek. Laissez vide pour essayer 30000, puis rechercher entre 49152 et 65535."
+                },
+                "description": "Saisissez l'adresse IP et le port Open API actuels de cet appareil Marstek.",
+                "title": "Reconfigurer l'appareil Marstek"
             },
             "user": {
                 "menu_options": {
