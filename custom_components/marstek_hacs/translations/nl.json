@@ -48,6 +48,10 @@
                 "description": "Vul het huidige IP-adres en de Open API-poort van dit Marstek-apparaat in.",
                 "title": "Marstek-apparaat herconfigureren"
             },
+            "reconfigure_confirm": {
+                "description": "Het item bevat geen ID van het apparaat. Bevestig dat de {model} op {host} hetzelfde apparaat is.",
+                "title": "Marstek-apparaat bevestigen"
+            },
             "user": {
                 "menu_options": {
                     "discover": "Zoek apparaten op het lokale netwerk",
@@ -210,9 +214,6 @@
         },
         "invalid_device_data": {
             "message": "Het Marstek-apparaat op {host} gaf ongeldige gegevens."
-        },
-        "missing_stable_id": {
-            "message": "Het Marstek-apparaat op {host} gaf geen vaste ID."
         },
         "set_mode_failed": {
             "message": "Kan de bedrijfsmodus van het Marstek-apparaat op {host} niet wijzigen."

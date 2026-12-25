@@ -48,6 +48,10 @@
                 "description": "Saisissez l'adresse IP et le port Open API actuels de cet appareil Marstek.",
                 "title": "Reconfigurer l'appareil Marstek"
             },
+            "reconfigure_confirm": {
+                "description": "L'entrée ne contient pas l'identité de son appareil. Confirmez que {model} à l'adresse {host} est le même appareil.",
+                "title": "Confirmer l'appareil Marstek"
+            },
             "user": {
                 "menu_options": {
                     "discover": "Rechercher des appareils sur le réseau local",
@@ -210,9 +214,6 @@
         },
         "invalid_device_data": {
             "message": "L'appareil Marstek à {host} a envoyé des données non valides."
-        },
-        "missing_stable_id": {
-            "message": "L'appareil Marstek à {host} n'a pas fourni d'identifiant fixe."
         },
         "set_mode_failed": {
             "message": "Impossible de changer le mode de fonctionnement de l'appareil Marstek à {host}."

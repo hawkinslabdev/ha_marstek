@@ -52,6 +52,7 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Marstek."""
 
     discovered_device_options: dict[str, MarstekDeviceInfo]
+    reconfigured_device: tuple[MarstekDeviceInfo, int]
 
     @override
     async def async_step_user(
@@ -195,20 +196,20 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Handle a changed device address or Open API port."""
         errors: dict[str, str] = {}
         entry = self._get_reconfigure_entry()
+        known_ble_mac = entry.data.get(CONF_BLE_MAC)
 
         if user_input is not None and (
             found := await self._async_get_device_from_input(user_input, errors)
         ):
-            device, port = found
-            await self.async_set_unique_id(device.stable_id)
-            self._abort_if_unique_id_mismatch()
-            return self.async_update_reload_and_abort(
-                entry,
-                title=entry.title.replace(
-                    f"({entry.data[CONF_HOST]})", f"({device.ip})"
-                ),
-                data_updates={CONF_HOST: device.ip, CONF_PORT: port},
-            )
+            self.reconfigured_device = found
+            ble_mac = found[0].ble_mac
+            if known_ble_mac:
+                if ble_mac != known_ble_mac:
+                    return self.async_abort(reason="unique_id_mismatch")
+                return self._async_finish_reconfigure()
+            if ble_mac:
+                self._async_abort_entries_match({CONF_BLE_MAC: ble_mac})
+            return await self.async_step_reconfigure_confirm()
 
         return self.async_show_form(
             step_id="reconfigure",
@@ -216,6 +217,36 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 STEP_MANUAL_DATA_SCHEMA, user_input or entry.data
             ),
             errors=errors,
+        )
+
+    async def async_step_reconfigure_confirm(
+        self, user_input: dict[str, object] | None = None
+    ) -> ConfigFlowResult:
+        """Confirm the device for an entry that stores no BLE MAC."""
+        if user_input is not None:
+            return self._async_finish_reconfigure()
+
+        device, _ = self.reconfigured_device
+        return self.async_show_form(
+            step_id="reconfigure_confirm",
+            description_placeholders={
+                "model": model_name(device.device_type),
+                "host": device.ip,
+            },
+        )
+
+    def _async_finish_reconfigure(self) -> ConfigFlowResult:
+        """Store the new address and reload the entry."""
+        entry = self._get_reconfigure_entry()
+        device, port = self.reconfigured_device
+        return self.async_update_reload_and_abort(
+            entry,
+            title=entry.title.replace(f"({entry.data[CONF_HOST]})", f"({device.ip})"),
+            data_updates={
+                CONF_HOST: device.ip,
+                CONF_PORT: port,
+                CONF_BLE_MAC: device.ble_mac,
+            },
         )
 
     async def _async_get_device_from_input(
@@ -266,9 +297,18 @@ class MarstekConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if device.device_type not in SUPPORTED_DEVICE_TYPES:
             return self.async_abort(reason="unsupported_device")
 
-        unique_id = device.stable_id
-        if not unique_id:
+        if not device.ble_mac:
             return self.async_abort(reason="missing_unique_id")
+
+        # wifi_mac is the access point's BSSID; older entries used it as unique ID
+        unique_id = next(
+            (
+                entry.unique_id
+                for entry in self._async_current_entries()
+                if entry.data.get(CONF_BLE_MAC) == device.ble_mac
+            ),
+            device.ble_mac,
+        )
 
         _LOGGER.debug(
             "Check device uniqueness: IP=%s, MAC=%s, unique_id=%s",

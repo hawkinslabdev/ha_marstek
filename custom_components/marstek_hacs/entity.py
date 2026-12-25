@@ -25,9 +25,10 @@ class MarstekEntity(CoordinatorEntity[MarstekDataUpdateCoordinator]):
         self.entity_description = entity_description
 
         device_info = coordinator.device_info
-        self._attr_unique_id = f"{device_info.stable_id}_{entity_description.key}"
+        entry_unique_id = coordinator.config_entry.unique_id
+        self._attr_unique_id = f"{entry_unique_id}_{entity_description.key}"
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, device_info.stable_id)},
+            identifiers={(DOMAIN, entry_unique_id)},
             name=f"Marstek {model_name(device_info.device_type)}",
             manufacturer="Marstek",
             model=model_name(device_info.device_type),

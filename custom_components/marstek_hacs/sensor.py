@@ -207,7 +207,7 @@ async def async_setup_entry(
     else:
         registry = er.async_get(hass)
         for description in PV_SENSOR_DESCRIPTIONS:
-            unique_id = f"{coordinator.device_info.stable_id}_{description.key}"
+            unique_id = f"{config_entry.unique_id}_{description.key}"
             if entity_id := registry.async_get_entity_id(
                 SENSOR_DOMAIN, DOMAIN, unique_id
             ):

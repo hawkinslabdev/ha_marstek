@@ -48,6 +48,10 @@
         "description": "Enter the current IP address and Open API port of this Marstek device.",
         "title": "Reconfigure Marstek device"
       },
+      "reconfigure_confirm": {
+        "description": "The entry does not store the identity of its device. Confirm that the {model} at {host} is the same device.",
+        "title": "Confirm Marstek device"
+      },
       "user": {
         "menu_options": {
           "discover": "Search for devices on the local network",
@@ -210,9 +214,6 @@
     },
     "invalid_device_data": {
       "message": "The Marstek device at {host} returned invalid data."
-    },
-    "missing_stable_id": {
-      "message": "The Marstek device at {host} did not provide a stable ID."
     },
     "set_mode_failed": {
       "message": "Unable to change the operating mode of the Marstek device at {host}."

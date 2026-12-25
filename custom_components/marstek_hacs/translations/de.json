@@ -48,6 +48,10 @@
                 "description": "Gib die aktuelle IP-Adresse und den Open-API-Port dieses Marstek-Geräts ein.",
                 "title": "Marstek-Gerät neu konfigurieren"
             },
+            "reconfigure_confirm": {
+                "description": "Der Eintrag enthält keine Geräte-ID. Bestätige, dass {model} unter {host} dasselbe Gerät ist.",
+                "title": "Marstek-Gerät bestätigen"
+            },
             "user": {
                 "menu_options": {
                     "discover": "Geräte im lokalen Netzwerk suchen",
@@ -210,9 +214,6 @@
         },
         "invalid_device_data": {
             "message": "Das Marstek-Gerät unter {host} hat ungültige Daten geliefert."
-        },
-        "missing_stable_id": {
-            "message": "Das Marstek-Gerät unter {host} hat keine feste ID geliefert."
         },
         "set_mode_failed": {
             "message": "Die Betriebsart des Marstek-Geräts unter {host} konnte nicht geändert werden."

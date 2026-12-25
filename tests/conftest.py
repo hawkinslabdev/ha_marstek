@@ -11,9 +11,10 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 
-from custom_components.marstek_hacs.const import DOMAIN
+from custom_components.marstek_hacs.const import CONF_BLE_MAC, DOMAIN
 
 HOST = "192.168.1.50"
+BLE_MAC = "001122334455"
 
 
 @pytest.fixture(autouse=True)
@@ -25,7 +26,13 @@ def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
 def device_info() -> MarstekDeviceInfo:
     """Return device information for a supported device."""
     return MarstekDeviceInfo.from_response(
-        {"device": "VNSE3-0", "ver": 147, "wifi_mac": "aabbccddeeff"}, HOST
+        {
+            "device": "VNSE3-0",
+            "ver": 147,
+            "wifi_mac": "aabbccddeeff",
+            "ble_mac": BLE_MAC,
+        },
+        HOST,
     )
 
 
@@ -75,7 +82,9 @@ async def init_integration(
 ) -> MockConfigEntry:
     """Set up the Marstek integration."""
     entry = MockConfigEntry(
-        domain=DOMAIN, unique_id=device_info.stable_id, data={CONF_HOST: HOST}
+        domain=DOMAIN,
+        unique_id=device_info.stable_id,
+        data={CONF_HOST: HOST, CONF_BLE_MAC: BLE_MAC},
     )
     entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)

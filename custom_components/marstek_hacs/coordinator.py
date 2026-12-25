@@ -101,13 +101,6 @@ class MarstekDataUpdateCoordinator(DataUpdateCoordinator[MarstekData]):
                 translation_placeholders={"host": self.device_ip},
             ) from err
 
-        if not device_info.stable_id:
-            raise UpdateFailed(
-                translation_domain=DOMAIN,
-                translation_key="missing_stable_id",
-                translation_placeholders={"host": self.device_ip},
-            )
-
         if device_info.device_type not in SUPPORTED_DEVICE_TYPES:
             raise ConfigEntryError(
                 translation_domain=DOMAIN,
@@ -200,7 +193,7 @@ class MarstekDataUpdateCoordinator(DataUpdateCoordinator[MarstekData]):
         self.device_info = replace(self.device_info, version=info.version)
         registry = dr.async_get(self.hass)
         if device := registry.async_get_device_by_identifier(
-            (DOMAIN, self.device_info.stable_id), self.config_entry.entry_id
+            (DOMAIN, self.config_entry.unique_id), self.config_entry.entry_id
         ):
             registry.async_update_device(device.id, sw_version=str(info.version))
 
